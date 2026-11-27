@@ -1,0 +1,46 @@
+{
+  "name": "@kronvex/cli",
+  "version": "2.0.1",
+  "description": "Official KRONVEX Terminal CLI (kronvex / kvx) — 33-capability zero-dependency agent-native terminal, live MCP client, security/SEO auditors, local AI & terminal Arcade.",
+  "type": "module",
+  "bin": {
+    "kronvex": "./bin/kronvex.mjs",
+    "kvx": "./bin/kronvex.mjs"
+  },
+  "files": [
+    "bin/",
+    "scripts/",
+    "SKILL.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node bin/kronvex.mjs",
+    "test": "node --test tests/cli.test.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "kronvex",
+    "cli",
+    "terminal",
+    "mcp",
+    "ai-agents",
+    "zero-dependencies",
+    "security-scanner",
+    "seo-audit",
+    "chess",
+    "ollama"
+  ],
+  "author": "Khalid Naami <khalidnaami3@gmail.com>",
+  "license": "Apache-2.0",
+  "homepage": "https://kronvex.org/cli",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KRONVEX/kronvex-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/KRONVEX/kronvex-cli/issues"
+  }
+}
