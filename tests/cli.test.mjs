@@ -17,13 +17,13 @@ function runCli(args, extraEnv = {}) {
   });
 }
 
-test('CLI prints v2.0.1 version and 33 capability count with --version --json', () => {
+test('CLI prints v2.1.0 version and 35 capability count with --version --json', () => {
   const r = runCli(['--version', '--json']);
   assert.equal(r.status, 0);
   const parsed = JSON.parse(r.stdout);
   assert.equal(parsed.name, 'kronvex');
-  assert.equal(parsed.version, '2.0.1');
-  assert.equal(parsed.capabilities, 33);
+  assert.equal(parsed.version, '2.1.0');
+  assert.equal(parsed.capabilities, 35);
 });
 
 test('CLI renders Cyber-Owl Hex-Core + 3D block wordmark, crest & Owl brand themes', () => {
@@ -51,7 +51,7 @@ test('CLI prints self-describing --help and canonical agent SKILL.md', () => {
 
   const sk = runCli(['skill-md', '--json']);
   assert.equal(sk.status, 0);
-  assert.match(JSON.parse(sk.stdout).markdown, /33 Total Capabilities/);
+  assert.match(JSON.parse(sk.stdout).markdown, /35 Total Capabilities/);
 });
 
 test('CLI generates MCP client configs for antigravity, vscode, and codex', () => {
@@ -138,6 +138,10 @@ test('CLI Local AI & Auditing: playbook, bench, scan (clean + secret detect), ha
   assert.equal(openRes.status, 0);
   assert.equal(JSON.parse(openRes.stdout).url, 'https://kronvex.org/mcp');
 
+  const openBlogRes = runCli(['open', 'blog', '--json']);
+  assert.equal(openBlogRes.status, 0);
+  assert.equal(JSON.parse(openBlogRes.stdout).url, 'https://kronvex.org/blog');
+
   for (const sh of ['powershell', 'bash', 'zsh']) {
     const comp = runCli(['completion', sh, '--json']);
     assert.equal(comp.status, 0);
@@ -153,12 +157,21 @@ test('CLI offline seeded catalog commands work with --json and stream-json', () 
   fs.mkdirSync(cacheDir, { recursive: true });
 
   const apiDir = path.resolve(__dirname, './fixtures');
-  for (const f of ['catalog.json', 'research.json', 'top21.json']) {
+  for (const f of ['catalog.json', 'blog.json', 'research.json', 'top21.json']) {
     fs.copyFileSync(path.join(apiDir, f), path.join(cacheDir, f));
   }
   const env = { HOME: tmpHome, USERPROFILE: tmpHome };
 
   assert.ok(JSON.parse(runCli(['apps', 'list', '--json'], env).stdout).count >= 1);
+  const blogList = JSON.parse(runCli(['blog', 'list', '--json'], env).stdout);
+  assert.ok(blogList.count >= 3);
+  const blogOne = JSON.parse(runCli(['blog', 'read', '1', '--json'], env).stdout);
+  assert.equal(blogOne.issueNumber, 1);
+  assert.ok(blogOne.sections.length >= 3);
+  const projList = JSON.parse(runCli(['projects', 'list', '--json'], env).stdout);
+  assert.equal(projList.count, 11);
+  const tplList = JSON.parse(runCli(['projects', 'templates', '--json'], env).stdout);
+  assert.equal(tplList.count, 7);
   assert.ok(JSON.parse(runCli(['models', 'recommend', '--json'], env).stdout).recommendations.length >= 1);
   assert.match(runCli(['research', 'bibtex', '1'], env).stdout, /@article\{kronvex_/);
 
@@ -166,9 +179,12 @@ test('CLI offline seeded catalog commands work with --json and stream-json', () 
   assert.equal(streamRes.status, 0);
   assert.ok(JSON.parse(streamRes.stdout.trim().split('\n')[0]).data.count >= 6);
 
-  const firstSkillId = JSON.parse(runCli(['skills', 'list', '--json'], env).stdout).skills[0].id;
+  const skillsPayload = JSON.parse(runCli(['skills', 'list', '--json'], env).stdout);
+  assert.equal(skillsPayload.count, 12);
+  assert.ok(skillsPayload.skills[0].downloadUrl);
+  const firstSkillSlug = skillsPayload.skills[0].slug;
   const installDir = path.join(tmpHome, 'my-skills');
-  const inst = JSON.parse(runCli(['skills', 'install', firstSkillId, '--dir', installDir, '--json'], env).stdout);
+  const inst = JSON.parse(runCli(['skills', 'install', firstSkillSlug, '--dir', installDir, '--json'], env).stdout);
   assert.equal(inst.installed, true);
   assert.ok(fs.existsSync(inst.path));
 

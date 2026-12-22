@@ -13,7 +13,7 @@
     <img src="https://img.shields.io/github/actions/workflow/status/KRONVEX/kronvex-cli/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI" alt="CI Status" />
   </a>
   <a href="https://github.com/KRONVEX/kronvex-cli/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v2.0.1-00D4FF?style=for-the-badge&logo=gnubash&logoColor=070B14" alt="Release v2.0.1" />
+    <img src="https://img.shields.io/badge/Release-v2.1.0-00D4FF?style=for-the-badge&logo=gnubash&logoColor=070B14" alt="Release v2.1.0" />
   </a>
   <a href="package.json">
     <img src="https://img.shields.io/badge/Dependencies-0%20Zero--Dep-22E53A?style=for-the-badge&logo=nodedotjs&logoColor=070B14" alt="Zero Dependencies" />
@@ -29,7 +29,7 @@
 <p align="center">
   <a href="https://kronvex.org/cli"><b>Interactive Web Hub</b></a> &nbsp;·&nbsp;
   <a href="#quick-installation"><b>Install</b></a> &nbsp;·&nbsp;
-  <a href="#33-capabilities-reference"><b>33 Capabilities</b></a> &nbsp;·&nbsp;
+  <a href="#35-capabilities-reference"><b>35 Capabilities</b></a> &nbsp;·&nbsp;
   <a href="#autonomous-ai-agent-protocol"><b>AI Agent Protocol</b></a> &nbsp;·&nbsp;
   <a href="SKILL.md"><b>Canonical SKILL.md</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/KRONVEX/kronvex-mcp"><b>MCP Server</b></a> &nbsp;·&nbsp;
@@ -118,12 +118,12 @@ source <(kronvex completion zsh)
 
 ---
 
-## 33 Capabilities Reference
+## 35 Capabilities Reference
 
 | Domain | Commands | Highlights |
 | :--- | :--- | :--- |
-| **Interactive Shell** | `kronvex`, `kvx`, `crest`, `theme [name]`, `/json`, `/clear` | 24-bit TrueColor Cyber-Owl REPL, persistent history, Tab completion, 5 Owl brand palettes |
-| **Platform & Discovery** | `doctor`, `search "<q>"`, `apps`, `models`, `skills`, `research`, `top21`, `services`, `work`, `open` | Live edge sync with offline cache fallback, hardware-fitted LLM recommendations, BibTeX export |
+| **Interactive Shell** | `kronvex`, `kvx`, `crest`, `theme [name]`, `/json`, `/clear` | 24-bit TrueColor Cyber-Owl REPL, persistent history, Tab completion, 4 Owl brand palettes |
+| **Platform & Discovery** | `doctor`, `search "<q>"`, `blog [list\|read]`, `projects [list\|templates\|info]`, `apps`, `models`, `skills`, `research`, `top21`, `services`, `work`, `open` | Daily KRONVEX Blog dispatches, 11 GitHub repos & 7 Golden Templates, 12 official `SKILL.md` `.zip` packs, hardware-fitted LLMs, BibTeX export |
 | **Live MCP Client** | `mcp discover`, `mcp tools`, `mcp call`, `mcp config <client>` | Native Streamable HTTP client to `mcp.kronvex.org/mcp` + config generator for Antigravity, Claude, Cursor, VS Code, Codex |
 | **Security & Auditing** | `scan [dir]`, `audit <url>`, `hash <file> --verify`, `tree [dir]` | CI secret-leak detector, live Security + SEO/GEO/AEO `/100` scorer, cryptographic digest checker, LOC tree |
 | **Local AI & Bench** | `chat [prompt]`, `playbook [term]`, `bench` | Local Ollama streaming chat, 16-term AI/GEO engineering glossary, SHA-256 throughput & CPU prime tier benchmark |
@@ -192,7 +192,7 @@ Every command honors strict, composable machine-readable flags designed for **An
 
 ```text
 kronvex-cli/
-├── bin/kronvex.mjs          # Zero-dependency 33-capability CLI + TrueColor REPL engine
+├── bin/kronvex.mjs          # Zero-dependency 35-capability CLI + TrueColor REPL engine
 ├── scripts/
 │   ├── install.ps1          # Windows PowerShell installer (registers kronvex & kvx)
 │   └── install.sh           # macOS / Linux POSIX installer
@@ -231,7 +231,7 @@ npm test
     </tr>
     <tr>
       <td><a href="https://github.com/KRONVEX/kronvex-cli"><b><code>kronvex-cli</code></b></a></td>
-      <td>33-Capability Agent-Native Terminal, Live MCP Client, Security/SEO Auditors &amp; Arcade</td>
+      <td>35-Capability Agent-Native Terminal, Blog, 12 Skills, 11 Repos, Live MCP, Security/SEO Auditors &amp; Arcade</td>
       <td align="center"><a href="https://kronvex.org/cli"><code>kronvex.org/cli</code></a></td>
       <td align="center"><code>0</code></td>
     </tr>
