@@ -256,4 +256,4 @@ npm test
 
 - **License:** [Apache-2.0](LICENSE) — free for commercial and open-source use.
 - **Security Policy:** Report vulnerabilities responsibly via [KRONVEX Security Policy](https://github.com/KRONVEX/.github/blob/main/SECURITY.md).
-- **Author & Maintainer:** [Khalid Naami](https://github.com/khalid-naami) · [kronvex.org](https://kronvex.org)
+- **Author & Maintainer:** [Khalid Naami](https://github.com/khalid-naami) (Founder & CEO of KRONVEX · [LinkedIn](https://www.linkedin.com/in/khalid-naami/)) · [kronvex.org](https://kronvex.org) · [KRONVEX LinkedIn](https://www.linkedin.com/company/kronvex-org/)
