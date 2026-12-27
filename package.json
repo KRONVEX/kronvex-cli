@@ -1,7 +1,7 @@
 {
   "name": "@kronvex/cli",
-  "version": "2.1.0",
-  "description": "Official KRONVEX Terminal CLI (kronvex / kvx) — 35-capability zero-dependency agent-native terminal with KRONVEX Blog, 12 SKILL.md packs, 11 GitHub repos, live MCP client, security/SEO auditors, local AI & terminal Arcade.",
+  "version": "2.2.0",
+  "description": "Official KRONVEX Terminal CLI (kronvex / kvx) — 36-capability zero-dependency agent-native terminal with KRONVEX Markets (82 assets, FX/MAD & news), Blog, 12 SKILL.md packs, 11 GitHub repos, live MCP client, security/SEO auditors, local AI & terminal Arcade.",
   "type": "module",
   "bin": {
     "kronvex": "./bin/kronvex.mjs",
